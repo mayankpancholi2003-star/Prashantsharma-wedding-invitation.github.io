@@ -24,7 +24,17 @@ button,a{font:inherit}button{cursor:pointer}
 .envelope.open .env-flap{transform:rotateX(180deg)}.envelope.open{animation:envLift 1.2s ease forwards}@keyframes envLift{to{transform:translateY(14px) scale(.96);opacity:0}}
 .seal-button{position:absolute;z-index:8;left:50%;top:52%;transform:translate(-50%,-50%);width:108px;height:108px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#9b3940,#5a111d 65%,#30080e);color:var(--gold2);box-shadow:0 0 0 5px #d7b878,0 0 0 8px #6c4928,0 9px 18px #21080c99;display:grid;place-items:center}
 .seal-inner{width:82px;height:82px;border:1px solid var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.seal-inner .sun{font-size:25px;line-height:1}.seal-inner small{font-size:12px}
-.intro-hint{position:absolute;bottom:9%;color:var(--gold2);text-align:center;font-size:13px;animation:pulse 2s infinite;padding:0 15px}@keyframes pulse{50%{opacity:.5}}
+.intro-hint{position:absolute;bottom:9%;color:var(--gold2);text-align:center;font-size:13px;animation:pulse 2s infinite;padding:0 15px}
+/* Gentle animated Ganesh ji illustration */
+.ganesh-art{position:absolute;z-index:2;top:25%;left:50%;width:clamp(92px,22vw,132px);transform:translateX(-50%);filter:drop-shadow(0 7px 12px #16050966);animation:ganeshFloat 3.5s ease-in-out infinite}
+.ganesh-art svg{width:100%;height:auto;overflow:visible}.ganesh-halo{transform-origin:50% 50%;animation:haloGlow 3s ease-in-out infinite}
+@keyframes ganeshFloat{50%{translate:0 -7px}}@keyframes haloGlow{50%{opacity:.55;transform:scale(1.06)}}
+/* Cute, softly animated wedding couple */
+.couple-art{width:min(310px,78vw);height:auto;display:block;margin:12px auto 4px;overflow:visible;filter:drop-shadow(0 10px 12px #18080a33)}
+.bride-group{transform-origin:112px 135px;animation:brideSway 3.8s ease-in-out infinite}.groom-group{transform-origin:220px 135px;animation:groomSway 3.8s ease-in-out infinite}
+.couple-heart{transform-origin:166px 34px;animation:heartBeat 1.6s ease-in-out infinite}
+@keyframes brideSway{50%{transform:rotate(-2deg) translateY(-2px)}}@keyframes groomSway{50%{transform:rotate(2deg) translateY(-2px)}}@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media(max-height:700px){.ganesh-art{top:23%;width:78px}.envelope-wrap{margin-top:95px}.intro-hint{bottom:5%}}@keyframes pulse{50%{opacity:.5}}
 #intro.leaving{opacity:0;visibility:hidden;pointer-events:none}#invitation{opacity:0;visibility:hidden;transition:opacity 1.5s ease;position:relative}#invitation.visible{opacity:1;visibility:visible}
 .topbar{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:center;padding:22px}.topbar span{font-size:14px;color:var(--gold2);border-bottom:1px solid #d8b46a88;padding-bottom:8px}
 .hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;padding:110px 20px 80px;color:#f8edda;background:radial-gradient(ellipse at center,#67232d 0%,#42131d 54%,#220b10 100%)}
@@ -53,6 +63,19 @@ button,a{font:inherit}button{cursor:pointer}
 <div id="intro" aria-label="विवाह निमंत्रण">
  <div class="intro-corner tl">❧</div><div class="intro-corner tr">❧</div><div class="intro-corner bl">❧</div><div class="intro-corner br">❧</div>
  <div class="intro-copy"><div class="hindi">॥ श्री गणेशाय नमः ॥</div><p>प्रशान्त एवं जनकनंदिनी के विवाह का स्नेहिल निमंत्रण</p></div>
+ <div class="ganesh-art" role="img" aria-label="सजे हुए श्री गणेश जी का चित्र">
+  <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+   <circle class="ganesh-halo" cx="80" cy="79" r="67" fill="none" stroke="#e5c77f" stroke-width="2" stroke-dasharray="4 5"/>
+   <path d="M48 55Q15 28 20 83Q25 112 58 98M112 55Q145 28 140 83Q135 112 102 98" fill="#e9a7a0" stroke="#9b4b4a" stroke-width="3"/>
+   <path d="M53 51Q80 3 107 51L101 78H59Z" fill="#d8ad58" stroke="#9a6c2c" stroke-width="3"/><circle cx="80" cy="24" r="7" fill="#f5df9d"/>
+   <path d="M48 68Q48 38 80 38Q112 38 112 68V101Q108 128 80 130Q52 128 48 101Z" fill="#f0b58d" stroke="#9b5945" stroke-width="3"/>
+   <circle cx="67" cy="78" r="4" fill="#4b2630"/><circle cx="93" cy="78" r="4" fill="#4b2630"/>
+   <path d="M80 82Q72 99 82 108Q91 115 99 104Q104 97 96 94" fill="none" stroke="#9b5945" stroke-width="7" stroke-linecap="round"/>
+   <path d="M69 62Q80 54 91 62" fill="none" stroke="#b94b45" stroke-width="3"/><path d="M80 53V66" stroke="#b94b45" stroke-width="3"/>
+   <path d="M48 128Q80 112 112 128L126 160H34Z" fill="#b94a4b" stroke="#e0bd75" stroke-width="3"/><path d="M80 127V157" stroke="#e8c879" stroke-width="3"/>
+   <path d="M62 135Q80 145 98 135" fill="none" stroke="#f4d88e" stroke-width="3"/>
+  </svg>
+ </div>
  <div class="envelope-wrap"><div class="envelope" id="envelope"><div class="env-back"></div><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-flap"></div>
  <button class="seal-button" id="openInvite" aria-label="निमंत्रण खोलें"><span class="seal-inner"><span class="sun">ॐ</span><small>खोलें</small></span></button></div></div>
  <div class="intro-hint">आप सादर आमंत्रित हैं</div>
@@ -63,7 +86,7 @@ button,a{font:inherit}button{cursor:pointer}
   <div class="hindi">शुभ विवाह</div><div class="invite-line">सपरिवार सादर आमंत्रण</div><div class="motif">❧ ✥ ❧</div>
   <div class="family-line">श्रीमती शांति देवी एवं श्री मथुरेश बिहारी के सुपुत्र</div>
   <h1>चि. प्रशान्त</h1>
-  <div class="family-line"> सुपौत्र स्व. श्रीमती भगवती देवी एवं स्व. श्री रामकिशोर शर्मा</div>
+  <div class="family-line">सुपौत्र स्व. श्रीमती भगवती देवी एवं स्व. श्री रामकिशोर शर्मा</div>
   <div class="amp">संग</div>
   <div class="family-line">सुपुत्री श्रीमती गीता देवी एवं श्री मोहनलाल शर्मा</div>
   <h1>आयु. जनकनंदिनी</h1>
@@ -88,8 +111,8 @@ button,a{font:inherit}button{cursor:pointer}
   <article class="event-card"><span class="number">प्रातः 10:15 बजे</span><h3>हल्दी एवं मेहंदी</h3><p>शुभ रस्मों, हँसी-खुशी और मंगलकामनाओं का आयोजन।</p></article>
   <article class="event-card"><span class="number">प्रातः 11:15 बजे</span><h3>भात</h3><p>स्नेह और आशीर्वाद से भरा पारिवारिक समारोह।</p></article>
   <article class="event-card"><span class="number">दोपहर 2:00 बजे</span><h3>महिला संगीत</h3><p>गीत-संगीत और आनंदमय उत्सव।</p></article>
-  <article class="event-card"><span class="number">सायं 6:15 बजे</span><h3>लग्न</h3><p></p></article>
-  <article class="event-card"><span class="number">सायं 7:15 बजे</span><h3>प्रतिभोज</h3><p></p></article>
+  <article class="event-card"><span class="number">सायं 6:15 बजे</span><h3>लग्न</h3></article>
+  <article class="event-card"><span class="number">सायं 7:15 बजे</span><h3>प्रतिभोज</h3></article>
  </div></div>
  <div class="event-day"><h3 class="event-day-title">दिनांक 08 फरवरी 2027</h3><div class="events-grid">
   <article class="event-card"><span class="number">प्रातः 9:00 बजे</span><h3>यज्ञोपवीत संस्कार</h3><p>मंगल वैदिक संस्कार।</p></article>
@@ -106,7 +129,7 @@ button,a{font:inherit}button{cursor:pointer}
  <div class="baraat"><h3>बारात प्रस्थान</h3><p>दिनांक 09.02.2027, मंगलवार</p><p>सायं 3:15 बजे</p><p>बालाजी मंदिर, बांदीकुई से बस द्वारा</p><p>भगवती मैरिज गार्डन, मंडावर रोड, महुआ के लिए प्रस्थान करेगी।</p>
  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bhagwati+Marriage+Garden+Mandawar+Road+Mahua+Rajasthan" target="_blank" rel="noopener">बारात गंतव्य देखें ↗</a></div>
 </div></section>
-<footer class="footer"><div class="hindi">सादर आमंत्रित</div><p>कृपया पधारकर वर-वधू को अपना शुभाशीर्वाद प्रदान करें।</p><p>॥ शुभम भवतु ॥</p></footer>
+<footer class="footer"><div class="hindi">सादर आमंत्रित</div><p>कृपया पधारकर वर-वधू को अपना शुभाशीर्वाद प्रदान करें।</p><p>॥ शुभम भवतु ॥</p><p class="regards">With regards,<br><strong>Pancholi Family</strong></p></footer>
 </main>
 <script>
 const weddingDate = new Date("2027-02-09T00:00:00+05:30");
